@@ -1,0 +1,23 @@
+.room,.lobby{--navy:#0b0f17;--panel:#161d2b;--gold:#6d8dfa;--ivory:#f3efe6}
+.room,.lobby{background:radial-gradient(circle at 70% 0,#1b2440,var(--navy) 60%)!important;color:var(--ivory)}
+.room>.room-top,.room .side{background:var(--panel)!important;color:var(--ivory)!important;border:1px solid #6d8dfa40}
+.room .side input,.room .side button,.room-top .btn{color:var(--ivory)!important}.room .side input{background:var(--navy)!important}
+.room .side .btn:not(.ghost),.lobby .btn.big,.requests .btn{background:var(--gold)!important;color:var(--navy)!important}
+.room>.controls{background:#080f1e!important}
+.controls .ctl{background:var(--panel);color:var(--ivory);border:1px solid #6d8dfa55;transition:transform .15s,background .2s}
+.controls .ctl:hover{transform:translateY(-2px);border-color:var(--gold)}.controls .ctl:active{transform:scale(.95)}
+.controls .ctl.on{background:var(--gold);color:var(--navy)}.controls .ctl.off,.controls .ctl.danger{background:#9f2d3b}
+.room .tile{border:1px solid #6d8dfa55;border-radius:14px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.room .side,.room .codepad,.room>.calls{animation:slide .35s ease both}
+.lobby-card{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;width:min(880px,94vw);padding:24px;animation:rise .5s ease both}
+.lobby .card{background:var(--panel)!important;color:var(--ivory);border:1px solid #6d8dfa55}
+.lobby video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}.lobby video.mirror{transform:scaleX(-1)}
+.lobby-form{display:flex;flex-direction:column;gap:10px}.lobby select,.lobby input{width:100%;padding:10px;background:var(--navy);color:var(--ivory);border:1px solid #6d8dfa55;border-radius:8px}
+.lobby .btn.ghost,.lobby .link{color:var(--ivory)}.lobby .link{background:none;border:0;text-decoration:underline;cursor:pointer}
+.lobby .btn:disabled{opacity:.45}.rule{color:var(--gold)}
+.requests{position:fixed;top:16px;right:16px;z-index:20;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:14px;animation:slide .35s ease both}
+.requests div{display:flex;gap:8px;align-items:center;margin:4px 0}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+@media(max-width:700px){.lobby-card{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.room *,.lobby *{animation:none!important;transition:none!important}}

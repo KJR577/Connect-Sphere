@@ -16,15 +16,23 @@ export default function Auth({ mode }) {
   useEffect(() => {
     if (!gid) return;
     const render = () => {
-      window.google.accounts.id.initialize({ client_id: gid, callback: async ({ credential }) => {
+      const google = window.google?.accounts?.id;
+      const slot = document.getElementById('google');
+      if (!google || !slot) return; // script not ready or blocked: email sign-in still works
+      google.initialize({ client_id: gid, callback: async ({ credential }) => {
         try { const d = await api('/auth/google', { method: 'POST', body: { credential } }); login(d.token, d.user); nav(next); }
         catch (e) { setErr(e.message); }
       } });
-      window.google.accounts.id.renderButton(document.getElementById('google'), { theme: 'filled_black', size: 'large', width: 300 });
+      google.renderButton(slot, { theme: 'filled_black', size: 'large', width: 300 });
     };
-    if (window.google) return render();
-    const s = Object.assign(document.createElement('script'), { src: 'https://accounts.google.com/gsi/client', onload: render });
-    document.head.appendChild(s);
+    if (window.google?.accounts?.id) return render();
+    let script = document.getElementById('gsi');
+    if (!script) {
+      script = Object.assign(document.createElement('script'), { id: 'gsi', src: 'https://accounts.google.com/gsi/client', async: true });
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load', render);
+    return () => script.removeEventListener('load', render);
   }, [mode]);
   const [show, setShow] = useState(false);
   const strength = [/.{6}/, /.{10}/, /[A-Z]/, /\d/, /[^\w]/].filter((r) => r.test(f.password)).length;

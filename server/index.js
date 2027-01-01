@@ -14,7 +14,15 @@ if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
 }
 
 const app = express();
-const origin = process.env.CLIENT_URL || 'http://localhost:5173';
+// browsers send the origin without a trailing slash, so strip any from the setting
+const allowed = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+// this project's Vercel preview links get a new address on every deployment
+const preview = /^https:\/\/connect-sphere-[a-z0-9-]+-kjr577s-projects\.vercel\.app$/;
+const origin = [...allowed, preview];
+app.set('trust proxy', 1); // Render runs behind a proxy; rate limit each visitor separately
 app.use(helmet());
 app.use(cors({ origin }));
 app.use(express.json({ limit: '1mb' }));
